@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Matthias Niethammer
 // Cycle poly -> hex60 -> poly, 250 times, with the intersection engine.
 runName poly_hex60_intersection;
 meshA poly;

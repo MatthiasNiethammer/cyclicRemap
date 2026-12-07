@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Matthias Niethammer
 // Cycle hex120 -> hex60 -> hex120, 250 times, with the intersection engine.
 runName hex120_hex60_intersection;
 meshA hex120;

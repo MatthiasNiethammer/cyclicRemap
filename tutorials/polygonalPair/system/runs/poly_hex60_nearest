@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Matthias Niethammer
 // Cycle poly -> hex60 -> poly, 250 times, with the nearest engine.
 runName poly_hex60_nearest;
 meshA poly;

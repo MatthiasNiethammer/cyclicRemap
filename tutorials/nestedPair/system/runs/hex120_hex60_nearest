@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Matthias Niethammer
 // Cycle hex120 -> hex60 -> hex120, 250 times, with the nearest engine.
 runName hex120_hex60_nearest;
 meshA hex120;

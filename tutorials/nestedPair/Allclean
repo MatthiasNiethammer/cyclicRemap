@@ -1,4 +1,5 @@
 #!/bin/sh
+# Copyright (C) 2026 Matthias Niethammer
 cd "${0%/*}" || exit 1                       # run from this directory
 
 # Remove what Allrun generated: the meshes made by blockMesh, the logs, the

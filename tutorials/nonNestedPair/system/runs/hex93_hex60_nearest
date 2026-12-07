@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Matthias Niethammer
 // Cycle hex93 -> hex60 -> hex93, 250 times, with the nearest engine.
 runName hex93_hex60_nearest;
 meshA hex93;

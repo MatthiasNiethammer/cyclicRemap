@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Matthias Niethammer
 // The five profiles that are remapped.  Every profile is independent of z.
 //
 //   constant      2                                         (must be preserved exactly)
