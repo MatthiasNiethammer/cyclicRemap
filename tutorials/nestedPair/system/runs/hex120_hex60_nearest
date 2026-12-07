@@ -1,0 +1,12 @@
+// Cycle hex120 -> hex60 -> hex120, 250 times, with the nearest engine.
+runName hex120_hex60_nearest;
+meshA hex120;
+meshB hex60;
+engine nearest;
+nCycles 250;
+writeCycles (0 1 250);
+initialisation cellAverage;
+boundaryValues zeroGradient;
+quadratureLevel 2;
+
+#include "$FOAM_CASE/system/profiles"

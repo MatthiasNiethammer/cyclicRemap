@@ -1,0 +1,10 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1                       # run from this directory
+
+# Remove what Allrun generated: the meshes made by blockMesh, the logs, the
+# tables, the written fields and the summary
+for dict in system/*/blockMeshDict
+do
+    rm -rf "constant/$(basename "$(dirname "$dict")")"
+done
+rm -rf logs postProcessing results.md [0-9]*

@@ -1,0 +1,41 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1                       # run from this directory
+
+# Another build of the application can be used: APP=/path/to/cyclicRemap ./Allrun
+APP=${APP:-cyclicRemap}
+# Number of runs that execute at the same time
+JOBS=${JOBS:-4}
+
+mkdir -p logs
+
+echo "1/3  meshes"
+for dict in system/*/blockMeshDict
+do
+    region=$(basename "$(dirname "$dict")")
+    echo "     blockMesh -region $region"
+    blockMesh -region "$region" > "logs/blockMesh.$region.log" 2>&1 || {
+        echo "     failed, see logs/blockMesh.$region.log"; exit 1; }
+done
+
+echo "2/3  remap cycles ($JOBS at a time, about a minute each)"
+n=0
+for run in system/runs/*
+do
+    name=$(basename "$run")
+    echo "     $APP -dict $run"
+    ( "$APP" -dict "$run" > "logs/$name.log" 2>&1 \
+        || echo "$name" > "logs/$name.failed" ) &
+    n=$((n + 1))
+    [ $((n % JOBS)) -eq 0 ] && wait
+done
+wait
+
+if ls logs/*.failed > /dev/null 2>&1
+then
+    echo "     failed:" $(cat logs/*.failed) "(see logs/<run>.log)"
+    exit 1
+fi
+
+echo "3/3  summary, written to results.md"
+python3 ../../scripts/summary.py . > results.md || exit 1
+echo "     done"

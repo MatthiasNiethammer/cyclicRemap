@@ -1,0 +1,21 @@
+// Cycle poly -> hex60 -> poly, 250 times, with the intersection engine.
+runName poly_hex60_intersection;
+meshA poly;
+meshB hex60;
+engine intersection;
+
+// The intersection engine drops every overlap smaller than 1e-6 of its source
+// cell.  On this pair at most 4 overlaps per target cell are dropped, the
+// largest source cell has volume 2.78e-6 and the smallest target cell 2.81e-7,
+// so a target cell can be covered to less than 1 by at most
+// 4*1e-6*2.78e-6/2.81e-7 = 3.95e-5.  That bound is the tolerance (the default
+// 1e-9 would stop the run); a larger deficit still stops it.
+coverageTolerance 3.9485960547927214e-05;
+
+nCycles 250;
+writeCycles (0 1 250);
+initialisation cellAverage;
+boundaryValues zeroGradient;
+quadratureLevel 2;
+
+#include "$FOAM_CASE/system/profiles"

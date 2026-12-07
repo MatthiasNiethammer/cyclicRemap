@@ -1,0 +1,8 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1                       # run from this directory
+
+for case in nestedPair nonNestedPair polygonalPair controlPair
+do
+    (cd "$case" && ./Allclean)
+done
+rm -f results.md

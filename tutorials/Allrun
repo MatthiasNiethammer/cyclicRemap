@@ -1,0 +1,15 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1                       # run from this directory
+
+# Run the four mesh pairs one after the other, then summarise them together.
+# JOBS=n sets how many runs of a case execute at the same time (default 4).
+cases="nestedPair nonNestedPair polygonalPair controlPair"
+
+for case in $cases
+do
+    echo "== $case"
+    (cd "$case" && ./Allrun) || exit 1
+done
+
+echo "== summary, written to results.md"
+python3 ../scripts/summary.py $cases > results.md

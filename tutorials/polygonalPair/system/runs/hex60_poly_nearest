@@ -1,0 +1,12 @@
+// Cycle hex60 -> poly -> hex60, 250 times, with the nearest engine.
+runName hex60_poly_nearest;
+meshA hex60;
+meshB poly;
+engine nearest;
+nCycles 250;
+writeCycles (0 1 250);
+initialisation cellAverage;
+boundaryValues zeroGradient;
+quadratureLevel 2;
+
+#include "$FOAM_CASE/system/profiles"

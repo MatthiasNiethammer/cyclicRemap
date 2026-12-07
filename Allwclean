@@ -1,0 +1,4 @@
+#!/bin/sh
+cd "${0%/*}/application" || exit 1            # run from the application directory
+
+wclean

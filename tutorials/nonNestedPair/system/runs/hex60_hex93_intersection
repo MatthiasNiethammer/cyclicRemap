@@ -1,0 +1,12 @@
+// Cycle hex60 -> hex93 -> hex60, 250 times, with the intersection engine.
+runName hex60_hex93_intersection;
+meshA hex60;
+meshB hex93;
+engine intersection;
+nCycles 250;
+writeCycles (0 1 250);
+initialisation cellAverage;
+boundaryValues zeroGradient;
+quadratureLevel 2;
+
+#include "$FOAM_CASE/system/profiles"

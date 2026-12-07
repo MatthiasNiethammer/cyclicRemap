@@ -1,0 +1,18 @@
+cyclicRemap.C
+
+specification/remapSpecification.C
+specification/checkKeywords.C
+specification/profiles.C
+
+quadrature/cellAverages.C
+quadrature/compensatedSum.C
+
+mesh/meshData.C
+
+remap/remapMaps.C
+remap/remapMetrics.C
+
+output/remapTable.C
+output/remapOutput.C
+
+EXE = $(FOAM_USER_APPBIN)/cyclicRemap

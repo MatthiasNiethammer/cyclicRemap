@@ -1,0 +1,11 @@
+#!/bin/sh
+cd "${0%/*}/application" || exit 1            # run from the application directory
+
+if [ -z "$WM_PROJECT_DIR" ]
+then
+    echo "Allwmake: source the OpenFOAM-dev environment first:" \
+         "source <OpenFOAM-dev>/etc/bashrc" 1>&2
+    exit 1
+fi
+
+wmake
